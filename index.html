@@ -11,50 +11,75 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;1,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <a class="logo" href="./"><i></i>DevSoft Social Direct</a>
-    <nav><a href="#como-funciona">Como funciona</a><a href="#recursos">Recursos</a><a href="#duvidas">Dúvidas</a><a href="#seguranca-infantil">Segurança</a><a href="#termos">Termos</a></nav>
+    <nav><a href="#como-funciona">Como funciona</a><a href="#recursos">Recursos</a><a href="#seguranca">Proteção</a><a href="#duvidas">Dúvidas</a><a href="#seguranca-infantil">Segurança infantil</a><a href="#termos">Termos</a></nav>
   </header>
 
   <main>
     <div class="hero">
-      <div>
-        <h1>Sua conversa vai direto de um aparelho para o outro.</h1>
+      <div class="rv">
+        <span class="eyebrow">Mensageiro criptografado</span>
+        <h1>Sua conversa vai <em>direto</em> de um aparelho para o outro.</h1>
         <p class="lead">O DevSoft Social Direct é um mensageiro com criptografia que não guarda suas mensagens em servidores. Só você e quem você escolheu leem o que foi dito.</p>
         <a class="btn" href="DevSoft-Social-Direct/">Abrir o aplicativo</a>
         <a class="btn ghost" href="#como-funciona">Ver como funciona</a>
       </div>
-      <svg class="diagram" viewBox="0 0 400 300" role="img" aria-label="Dois aparelhos conectados diretamente, sem servidor no meio">
-        <rect class="ph" x="20" y="70" width="90" height="160" rx="16"/>
-        <rect class="ph" x="290" y="70" width="90" height="160" rx="16"/>
-        <line x1="110" y1="150" x2="290" y2="150" stroke="var(--brand)" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
-        <circle class="pulse" cx="115" cy="150" r="10"/>
-        <text class="tx" x="65" y="258" text-anchor="middle">Você</text>
-        <text class="tx" x="335" y="258" text-anchor="middle">Seu contato</text>
-        <text class="mu" x="200" y="110" text-anchor="middle">conexão direta e criptografada</text>
-        <text class="mu" x="200" y="190" text-anchor="middle">nenhum servidor guarda a conversa</text>
-      </svg>
+
+      <div class="stage" id="stage" role="img" aria-label="Dois celulares conectados diretamente por uma conexão criptografada, sem servidor no meio">
+        <div class="scene" id="scene">
+          <div class="floor"></div>
+          <div class="phone a">
+            <div class="bub">Chegou bem? 👋</div>
+            <div class="bub me lock">Cheguei! Te mando já.</div>
+            <div class="bub lock">Perfeito.</div>
+          </div>
+          <div class="phone b">
+            <div class="bub me lock">Chegou bem? 👋</div>
+            <div class="bub">Cheguei! Te mando já.</div>
+            <div class="bub me lock">Perfeito.</div>
+          </div>
+          <div class="beam"><span class="pkt"></span><span class="pkt"></span><span class="pkt"></span></div>
+          <div class="shield">🔒</div>
+          <div class="cap">conexão direta e criptografada</div>
+          <div class="cap cap2">nenhum servidor guarda a conversa</div>
+        </div>
+      </div>
     </div>
 
     <section id="como-funciona">
-      <h2>Como funciona</h2>
-      <p class="sub">Três passos, sem cadastro com e-mail e sem caixa de mensagens na nuvem.</p>
-      <ol class="steps">
-        <li><h3>Abra o app</h3><p>Acesse pelo navegador, no celular ou no computador. Não precisa instalar nada.</p></li>
-        <li><h3>Conecte-se a um contato</h3><p>Os dois aparelhos estabelecem uma ligação direta entre si.</p></li>
-        <li><h3>Converse com privacidade</h3><p>Cada mensagem é criptografada antes de sair e só é aberta no aparelho de quem recebe.</p></li>
-      </ol>
+      <div class="how">
+        <div class="iso rv" aria-hidden="true">
+          <div class="stack">
+            <div class="plate"><div>Aparelho do contato<small>abre a mensagem</small></div></div>
+            <div class="plate"><div>Conexão direta<small>sem servidor no meio</small></div></div>
+            <div class="plate"><div>Criptografia<small>antes de sair</small></div></div>
+            <div class="plate"><div>Sua mensagem<small>escrita no seu aparelho</small></div></div>
+          </div>
+        </div>
+        <div class="rv">
+          <div class="sec-head">
+            <h2>Como funciona</h2>
+            <p class="sub">Três passos, sem cadastro com e-mail e sem caixa de mensagens na nuvem.</p>
+          </div>
+          <ol class="steps">
+            <li><h3>Abra o app</h3><p>Acesse pelo navegador, no celular ou no computador. Não precisa instalar nada.</p></li>
+            <li><h3>Conecte-se a um contato</h3><p>Os dois aparelhos estabelecem uma ligação direta entre si.</p></li>
+            <li><h3>Converse com privacidade</h3><p>Cada mensagem é criptografada antes de sair e só é aberta no aparelho de quem recebe.</p></li>
+          </ol>
+        </div>
+      </div>
     </section>
 
     <section id="recursos">
-      <div class="band">
+      <div class="band rv">
         <h2>Feito para não depender de servidor</h2>
         <p class="sub">O que muda quando a conversa não passa por um intermediário.</p>
-        <div class="feat">
+        <div class="feat" style="margin-top:30px">
           <div><h3>Criptografia nas conversas</h3><p>O conteúdo das mensagens é protegido durante todo o trajeto.</p></div>
           <div><h3>Sem mensagens guardadas em servidor</h3><p>Não existe um arquivo central com o histórico de todo mundo.</p></div>
           <div><h3>Direto entre aparelhos</h3><p>A comunicação acontece de ponta a ponta, entre quem conversa.</p></div>
@@ -63,10 +88,69 @@
       </div>
     </section>
 
+    <section id="seguranca">
+      <div class="rv">
+        <h2>Como a proteção do app decide</h2>
+        <p class="sub">A análise acontece no próprio aparelho, antes de enviar e antes de mostrar. Cada conteúdo recebe um de três vereditos.</p>
+        <div class="verdicts">
+          <div class="verd ban"><b>ban</b><h3>Conta bloqueada na hora</h3><p>Para violações graves, como exploração sexual de menores, pornografia, extorsão e golpes pesados.</p></div>
+          <div class="verd block"><b>block</b><h3>Conteúdo apagado</h3><p>O conteúdo não é enviado e conta como aviso. Três avisos em 24 horas bloqueiam a conta por reincidência.</p></div>
+          <div class="verd hold"><b>hold</b><h3>Não deu para verificar</h3><p>Nada é enviado e você pode tentar de novo. Não conta como aviso.</p></div>
+        </div>
+        <p class="sub">Vale para mensagens e edições, respostas de story, stories, feed, comentários, perfil (nome, bio, contatos e foto), nome, descrição e foto de grupo, fotos da galeria, enquetes, reações, anexos, slides do quadro, imagem no rosto e fundo de vídeo, e também para o cadastro.</p>
+
+        <div class="sec-grid">
+          <div class="card ok">
+            <h3>Palavrões: sem banimento</h3>
+            <p style="color:var(--mu);font-size:.93rem;margin-top:4px">Palavrões e xingamentos comuns não causam mais banimento direto. Eles são substituídos por asteriscos (como em <b style="color:var(--tx)">p****</b>) e a conversa continua normalmente.</p>
+          </div>
+          <div class="card">
+            <h3>Leva a banimento imediato</h3>
+            <ul>
+              <li>Pornografia e sexo explícito, incluindo nudes, sexting e "pack"</li>
+              <li>Exploração sexual de menores (pedofilia, CSAM)</li>
+              <li>Drogas e tráfico</li>
+              <li>Ameaças e discurso de ódio</li>
+              <li>Atividade ilegal: cartão clonado, documento falso, lavagem de dinheiro, venda de armas, invasão de contas, golpe do Pix, sequestro relâmpago</li>
+              <li>Termos de malware, como ransomware, keylogger e botnet</li>
+              <li>Sextorsão e falso advogado ou delegado: o app soma sinais ao longo da conversa</li>
+              <li>Imagens e vídeos pornográficos, detectados por modelo de visão no próprio aparelho</li>
+              <li>Links perigosos: endereços com usuário e senha embutidos, domínios disfarçados, executáveis e sites marcados como phishing, malware ou adultos por DNS de segurança</li>
+              <li>Arquivos perigosos: executáveis, scripts, instaladores, nomes com truque de extensão falsa e macros em documentos do Office</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Apaga e avisa, sem banir</h3>
+            <ul>
+              <li>Links encurtados, link para IP direto e imitação de marca</li>
+              <li>Pontuação alta de phishing e excesso de links numa mesma mensagem</li>
+              <li>Golpes sem ameaça: falso prêmio, investimento garantido, taxa para liberar valor, pedido de código SMS ou CVV, "novo número", falso suporte, falsa vaga, acesso remoto e golpe do INSS</li>
+              <li>Arquivos suspeitos: dupla extensão, PDF com script, conteúdo que não confere com a extensão e imagem ou vídeo que não abre</li>
+            </ul>
+            <p style="color:var(--mu);font-size:.88rem;margin-top:12px">A tela mostra "Aviso X de 3 em 24 horas". Pedidos soltos de Pix ou de urgência não bastam: é preciso um conjunto de sinais.</p>
+          </div>
+          <div class="card">
+            <h3>Só alerta quem recebe</h3>
+            <p style="color:var(--mu);font-size:.93rem;margin-top:4px">Mensagens de desconhecidos que passam no filtro não são removidas. Elas geram um alerta no chat "🛡️ Alertas da IA", com risco médio ou alto, e o contato fica marcado como suspeito. Os sinais incluem:</p>
+            <ul>
+              <li>pedido de dinheiro ou Pix, urgência ou segredo</li>
+              <li>conta bloqueada, pedido de dados, links e anexos</li>
+              <li>convite para ir ao WhatsApp ou Telegram</li>
+            </ul>
+            <p style="color:var(--mu);font-size:.88rem;margin-top:12px">Há também alertas de troca da chave de segurança de um contato e limites de envio de anúncios.</p>
+          </div>
+        </div>
+
+        <div class="note"><strong>Quem recebe o quê.</strong> Quando você envia algo proibido, o seu próprio aparelho aplica a regra. Quando você recebe, o app analisa antes de mostrar e, se for grave, bloqueia o remetente e avisa o aparelho dele. Em contatos confiáveis, os filtros de texto e imagem são pulados, mas links e arquivos continuam sendo verificados.</div>
+        <div class="note"><strong>No banimento.</strong> A tela "CONTA BLOQUEADA" mostra motivo, local e data, as chamadas são encerradas e o perfil público sai do ar.</div>
+      </div>
+    </section>
+
     <section id="duvidas">
       <h2>Dúvidas comuns</h2>
       <details><summary>Alguém consegue ler minhas mensagens no meio do caminho?</summary><p>As mensagens são criptografadas e seguem direto entre os aparelhos. Quem não é parte da conversa não tem como ler o conteúdo.</p></details>
       <details><summary>Preciso criar conta?</summary><p>Abra o aplicativo para ver como é feita a entrada. A ideia do projeto é pedir o mínimo possível de dados pessoais.</p></details>
+      <details><summary>Palavrões me banem?</summary><p>Não. Palavrões são substituídos por asteriscos e a mensagem segue. O banimento fica para conteúdos graves, como ameaças, golpes e material sexual.</p></details>
       <details><summary>O app é gratuito?</summary><p>Sim. O site pode exibir anúncios do Google AdSense para ajudar a manter o projeto. Veja os detalhes na <a href="privacidade.html">Política de Privacidade</a>.</p></details>
       <details><summary>Quem desenvolve o DevSoft Social Direct?</summary><p>O projeto é da DevSoft. Conheça mais em <a href="https://devsoft-ai.webnode.page/" rel="noopener">devsoft-ai.webnode.page</a>.</p></details>
     </section>
@@ -82,20 +166,21 @@
     </section>
 
     <section id="termos">
-      <div class="band">
+      <div class="band rv">
         <h2>Termos de uso: banimento automático</h2>
         <p class="sub">Regras aplicadas automaticamente pela ferramenta de segurança do DevSoft Social Direct.</p>
-        <div class="feat">
+        <div class="feat" style="margin-top:30px">
           <div><h3>Fotos íntimas</h3><p>Quem tentar enviar fotos íntimas é detectado, a mensagem não chega ao destinatário e a conta é banida automaticamente.</p></div>
           <div><h3>Links falsos ou com vírus</h3><p>Links falsos, maliciosos ou com vírus são identificados, a mensagem não é entregue e a conta de quem enviou é banida.</p></div>
           <div><h3>Golpistas</h3><p>Usuários que tentarem aplicar golpes são detectados pela ferramenta da rede social, a mensagem não chega ao destino e a conta é banida.</p></div>
           <div><h3>Abuso infantil</h3><p>Qualquer conteúdo de abuso ou exploração sexual infantil resulta em banimento e, quando cabível, denúncia às autoridades.</p></div>
+          <div><h3>Palavrões</h3><p>Não causam banimento: são substituídos por asteriscos.</p></div>
         </div>
-        <p class="sub" style="margin-top:20px">Ao usar o aplicativo, você concorda com estas regras. O banimento é aplicado pela detecção automática de segurança do app.</p>
+        <p class="sub" style="margin-top:24px">Ao usar o aplicativo, você concorda com estas regras. O banimento é aplicado pela detecção automática de segurança do app.</p>
       </div>
     </section>
 
-    <div class="cta">
+    <div class="cta rv">
       <h2>Pronto para conversar sem intermediários?</h2>
       <a class="btn" href="DevSoft-Social-Direct/">Abrir o aplicativo</a>
     </div>
@@ -112,5 +197,34 @@
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4678478185198146" data-ad-slot="COLE_AQUI_O_ID_DO_BLOCO" data-ad-format="auto" data-full-width-responsive="true"></ins>
 </div>
 <script>if(document.documentElement.classList.contains("embed")){window.addEventListener("load",function(){try{(adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}})}</script>
+<script>
+(function(){
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // entrada suave
+  var els=document.querySelectorAll(".rv");
+  if("IntersectionObserver" in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add("in")})}
+  if(reduce)return;
+  // cena 3D do hero segue o mouse
+  var st=document.getElementById("stage"),sc=document.getElementById("scene");
+  if(st&&sc){
+    st.addEventListener("pointermove",function(e){
+      var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      sc.style.setProperty("--ry",(-22+x*30)+"deg");sc.style.setProperty("--rx",(10-y*20)+"deg");
+    });
+    st.addEventListener("pointerleave",function(){sc.style.setProperty("--ry","-22deg");sc.style.setProperty("--rx","10deg")});
+  }
+  // cartões com inclinação 3D
+  document.querySelectorAll(".feat>div,.verd").forEach(function(c){
+    c.addEventListener("pointermove",function(e){
+      var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform="rotateY("+(x*10)+"deg) rotateX("+(-y*10)+"deg) translateZ(6px)";
+    });
+    c.addEventListener("pointerleave",function(){c.style.transform=""});
+  });
+})();
+</script>
 </body>
 </html>
