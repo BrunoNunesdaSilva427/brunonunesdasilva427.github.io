@@ -17,6 +17,20 @@
 .ad-slot .ad-label{display:block;margin-bottom:8px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mu,#8a8a8a)}
 .ad-slot ins{min-height:100px}
 </style>
+<style>
+.hash{margin-top:14px;padding:14px 16px;border:1px solid;border-radius:12px;font-size:.9rem}
+.hash p{margin:0 0 8px}
+.hash code{display:block;margin-bottom:8px;font-size:.82rem;overflow-wrap:anywhere;user-select:all}
+.hash button{font:inherit;color:inherit;background:none;border:1px solid;border-radius:8px;padding:5px 12px;cursor:pointer}
+.beta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:32px 56px;margin:56px 0;text-align:left}
+.ring{position:relative;width:220px;height:220px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke:currentColor;stroke-width:14}
+.ring .trilho{opacity:.14}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring strong{font-size:2.8rem;line-height:1.1}
+.beta-txt{max-width:420px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -74,10 +88,34 @@
           <ol class="steps">
             <li><h3>Baixe e abra o app</h3><p>Não é possível usar o DevSoft Social Direct direto no navegador: ele funciona somente nos apps nativos, para Android 10 ou superior e para Windows 11.</p>
               <a class="btn" style="display:inline-flex;align-items:center;gap:10px;margin-top:14px" href="https://play.google.com/store/apps/details?id=COLE_AQUI_O_ID_DO_APP" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>Baixar na Play Store</a>
-              <a class="btn" style="display:inline-flex;align-items:center;gap:10px;margin-top:14px" href="https://drive.google.com/drive/folders/1S7khRtdd_7eJmIMoUdubBRZ8_RXKTCxb?usp=sharing" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Baixar para Windows 11</a></li>
+              <a class="btn" style="display:inline-flex;align-items:center;gap:10px;margin-top:14px" href="https://drive.google.com/drive/folders/1S7khRtdd_7eJmIMoUdubBRZ8_RXKTCxb?usp=sharing" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Baixar para Windows 11</a>
+              <div class="hash">
+                <p><strong>Confira se o arquivo é original.</strong> SHA-256 do app oficial para Windows:</p>
+                <code id="hash-app">f3edf0535d1edf908f76c7b72a1b40d18d149f8bbf2a5ea9c96186b673a77c02</code>
+                <button type="button" id="copiar-hash">Copiar hash</button>
+                <p style="margin:10px 0 0">No PowerShell, rode <code style="display:inline">Get-FileHash "caminho\do\arquivo"</code>. Se o resultado for diferente, não instale: apague o arquivo.</p>
+              </div></li>
             <li><h3>Conecte-se a um contato</h3><p>Os dois aparelhos estabelecem uma ligação direta entre si.</p></li>
             <li><h3>Converse com privacidade</h3><p>Cada mensagem é criptografada antes de sair e só é aberta no aparelho de quem recebe.</p></li>
           </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="testes">
+      <div class="beta">
+        <div class="ring" role="img" id="anel" aria-label="6 de 12 dias de teste fechado concluídos">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="trilho" cx="100" cy="100" r="88"/>
+            <circle id="arco" cx="100" cy="100" r="88" pathLength="100" stroke-linecap="round" stroke-dasharray="50 100"/>
+          </svg>
+          <div><strong id="pct">50%</strong><span id="dias">6 de 12 dias</span></div>
+        </div>
+        <div class="beta-txt">
+          <h2>Teste fechado em andamento</h2>
+          <p id="status-teste">Faltam 6 dias para concluir o teste fechado.</p>
+          <p><strong id="status-loja">Faltam 16 dias para a previsão de chegada à Play Store.</strong></p>
+          <p class="sub">Previsão: 10 de janeiro de 2027. A data depende da análise do Google.</p>
         </div>
       </div>
     </section>
@@ -293,6 +331,29 @@
       c.style.transform="rotateY("+(x*10)+"deg) rotateX("+(-y*10)+"deg) translateZ(6px)";
     });
     c.addEventListener("pointerleave",function(){c.style.transform=""});
+  });
+})();
+</script>
+<script>
+(function(){
+  var INICIO=Date.UTC(2026,11,19), TOTAL=12, LOJA=Date.UTC(2027,0,10);
+  var n=new Date(), hoje=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()), DIA=864e5;
+  var feitos=Math.min(TOTAL,Math.max(0,Math.round((hoje-INICIO)/DIA)));
+  var resta=TOTAL-feitos, loja=Math.round((LOJA-hoje)/DIA), pct=Math.round(feitos/TOTAL*100);
+  function set(id,t){document.getElementById(id).textContent=t}
+  function faltam(q){return (q===1?"Falta 1 dia":"Faltam "+q+" dias")}
+  document.getElementById("arco").setAttribute("stroke-dasharray",pct+" 100");
+  if(!pct)document.getElementById("arco").style.display="none";
+  document.getElementById("anel").setAttribute("aria-label",feitos+" de "+TOTAL+" dias de teste fechado concluídos");
+  set("pct",pct+"%"); set("dias",feitos+" de "+TOTAL+" dias");
+  set("status-teste",resta?faltam(resta)+" para concluir o teste fechado.":"Período de teste fechado concluído.");
+  set("status-loja",loja>0?faltam(loja)+" para a previsão de chegada à Play Store.":"Aguardando a liberação na Play Store.");
+
+  var b=document.getElementById("copiar-hash"), h=document.getElementById("hash-app");
+  b.addEventListener("click",function(){
+    function falhou(){getSelection().selectAllChildren(h);b.textContent="Selecionado, copie manualmente"}
+    if(!navigator.clipboard)return falhou();
+    navigator.clipboard.writeText(h.textContent).then(function(){b.textContent="Hash copiado"},falhou);
   });
 })();
 </script>
