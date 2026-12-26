@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DevSoft Social Direct – Mensageiro criptografado direto entre aparelhos</title>
-<meta name="description" content="Mensageiro com conversas criptografadas direto entre aparelhos, sem guardar mensagens em servidores.">
+<meta name="description" content="Mensageiro com conversas criptografadas direto entre aparelhos, com espera criptografada de até 48 horas se o contato estiver offline.">
 <meta name="google-adsense-account" content="ca-pub-4678478185198146">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4678478185198146" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,12 +35,22 @@
 .apoio ul{margin:10px 0 0;padding-left:18px}
 .apoio li{margin-bottom:8px}
 </style>
+<style>
+.infos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px;align-items:start}
+.infos img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.tbl{overflow-x:auto;margin-top:24px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.tbl table{width:100%;border-collapse:collapse;font-size:.93rem}
+.tbl th,.tbl td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left;font-weight:400;vertical-align:top}
+.tbl thead th{color:var(--brand-2);font-weight:600}
+.tbl td{color:var(--mu)}
+@media(max-width:860px){.infos{grid-template-columns:1fr}.tbl table{font-size:.82rem}.tbl th,.tbl td{padding:10px 8px}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <a class="logo" href="./"><i></i>DevSoft Social Direct</a>
-    <nav><a href="#como-funciona">Como funciona</a><a href="#recursos">Recursos</a><a href="#seguranca">Proteção</a><a href="#guias">Guias</a><a href="#duvidas">Dúvidas</a><a href="#seguranca-infantil">Segurança infantil</a><a href="#termos">Termos</a><a href="#sobre">Sobre</a><a href="#apoie">Apoie</a></nav>
+    <nav><a href="#como-funciona">Como funciona</a><a href="#recursos">Recursos</a><a href="#comparativo">Comparativo</a><a href="#seguranca">Proteção</a><a href="#guias">Guias</a><a href="#duvidas">Dúvidas</a><a href="#seguranca-infantil">Segurança infantil</a><a href="#termos">Termos</a><a href="#sobre">Sobre</a><a href="#apoie">Apoie</a></nav>
   </header>
 
   <main>
@@ -48,12 +58,12 @@
       <div class="rv">
         <span class="eyebrow">Mensageiro criptografado</span>
         <h1>Sua conversa vai <em>direto</em> de um aparelho para o outro.</h1>
-        <p class="lead">O DevSoft Social Direct é um mensageiro com criptografia que não guarda suas mensagens em servidores. Só você e quem você escolheu leem o que foi dito.</p>
+        <p class="lead">O DevSoft Social Direct é um mensageiro com criptografia que envia suas mensagens direto ao contato; se ele estiver offline, elas esperam criptografadas por até 48 horas. Só você e quem você escolheu leem o que foi dito.</p>
         <a class="btn" href="#como-funciona">Ver como funciona</a>
         <a class="btn ghost" href="#guias">Ler os guias</a>
       </div>
 
-      <div class="stage" id="stage" role="img" aria-label="Dois celulares conectados diretamente por uma conexão criptografada, sem servidor no meio">
+      <div class="stage" id="stage" role="img" aria-label="Dois celulares conectados diretamente por uma conexão direta e criptografada">
         <div class="scene" id="scene">
           <div class="floor"></div>
           <div class="phone a">
@@ -69,7 +79,7 @@
           <div class="beam"><span class="pkt"></span><span class="pkt"></span><span class="pkt"></span></div>
           <div class="shield">🔒</div>
           <div class="cap">conexão direta e criptografada</div>
-          <div class="cap cap2">nenhum servidor guarda a conversa</div>
+          <div class="cap cap2">contato offline: espera de até 48 horas</div>
         </div>
       </div>
     </div>
@@ -79,7 +89,7 @@
         <div class="iso rv" aria-hidden="true">
           <div class="stack">
             <div class="plate"><div>Aparelho do contato<small>abre a mensagem</small></div></div>
-            <div class="plate"><div>Conexão direta<small>sem servidor no meio</small></div></div>
+            <div class="plate"><div>Conexão direta<small>quando o contato está online</small></div></div>
             <div class="plate"><div>Criptografia<small>antes de sair</small></div></div>
             <div class="plate"><div>Sua mensagem<small>escrita no seu aparelho</small></div></div>
           </div>
@@ -87,7 +97,7 @@
         <div class="rv">
           <div class="sec-head">
             <h2>Como funciona</h2>
-            <p class="sub">Três passos, sem cadastro com e-mail e sem caixa de mensagens na nuvem.</p>
+            <p class="sub">Três passos, sem cadastro com e-mail e sem histórico das suas conversas na nuvem.</p>
           </div>
           <ol class="steps">
             <li><h3>Baixe e abra o app</h3><p>Não é possível usar o DevSoft Social Direct direto no navegador: ele funciona somente nos apps nativos, para Android 10 ou superior e para Windows 11.</p>
@@ -132,11 +142,11 @@
 
     <section id="recursos">
       <div class="band rv">
-        <h2>Feito para não depender de servidor</h2>
-        <p class="sub">O que muda quando a conversa não passa por um intermediário.</p>
+        <h2>Feito para depender o mínimo de servidores</h2>
+        <p class="sub">O que muda quando a conversa vai direto de um aparelho para o outro.</p>
         <div class="feat" style="margin-top:30px">
           <div><h3>Criptografia nas conversas</h3><p>O conteúdo das mensagens é protegido durante todo o trajeto.</p></div>
-          <div><h3>Sem mensagens guardadas em servidor</h3><p>Não existe um arquivo central com o histórico de todo mundo.</p></div>
+          <div><h3>Sem histórico em servidor</h3><p>Não existe um arquivo central com o histórico de todo mundo. Mensagens para quem está offline esperam criptografadas por até 48 horas.</p></div>
           <div><h3>Direto entre aparelhos</h3><p>A comunicação acontece de ponta a ponta, entre quem conversa.</p></div>
           <div><h3>Apps nativos para Android e Windows</h3><p>Disponível para Android 10 ou superior e para Windows 11. Não funciona pelo navegador.</p></div>
         </div>
@@ -144,6 +154,23 @@
     </section>
 
     <div class="ad-slot"><span class="ad-label">Publicidade</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4678478185198146" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+
+    <section id="comparativo">
+      <div class="rv in">
+        <h2>Entenda em imagens</h2>
+        <p class="sub">Como a mensagem viaja no DevSoft e o que muda em relação ao WhatsApp.</p>
+        <div class="infos">
+          <a href="como_funciona_devsoft.png" target="_blank"><img src="como_funciona_devsoft.png" loading="lazy" alt="Mensagem criptografada vai direto ao contato; se ele estiver offline, espera até 48 horas; arquivos seguem em pedaços; há camadas de servidores de reserva."></a>
+          <a href="whatsapp_comparacao.png" target="_blank"><img src="whatsapp_comparacao.png" loading="lazy" alt="WhatsApp: também criptografa, mas exige telefone, guarda mensagens não entregues por até 30 dias e pertence à Meta."></a>
+        </div>
+        <h2 style="margin-top:60px">O que o DevSoft tem a mais</h2>
+        <div class="tbl"><table>
+          <thead><tr><th>Função</th><th>DevSoft</th><th>WhatsApp</th></tr></thead>
+          <tbody><tr><th scope="row">Jogos dentro da chamada (xadrez, batalha naval, sudoku e outros)</th><td>✅</td><td>Não tem jogos próprios</td></tr><tr><th scope="row">Quadro para desenhar e mostrar slides</th><td>✅</td><td>Só compartilha a tela</td></tr><tr><th scope="row">Modo aula, com controle das ferramentas dos alunos</th><td>✅</td><td>Não tem</td></tr><tr><th scope="row">Legendas traduzidas ao vivo na chamada</th><td>✅</td><td>Traduz mensagens, mas não tem essas legendas</td></tr><tr><th scope="row">Botão SOS que envia sua localização aos círculos de confiança</th><td>✅</td><td>Envia localização, sem botão SOS</td></tr><tr><th scope="row">Círculos que definem quem pode te ligar</th><td>✅</td><td>Silencia desconhecidos, sem círculos para ligações</td></tr><tr><th scope="row">Feed de publicações com comentários</th><td>✅</td><td>Tem Status e Canais, não um feed de contatos</td></tr><tr><th scope="row">Shorts e mapa mundial dentro do app</th><td>✅</td><td>Não tem</td></tr><tr><th scope="row">Cápsula do tempo: texto que abre em uma data</th><td>✅</td><td>Agenda o envio, sem cápsula</td></tr><tr><th scope="row">Amigo secreto, roleta da turma e dicionário da turma</th><td>✅</td><td>Não tem</td></tr><tr><th scope="row">Chama da turma (dias seguidos conversando)</th><td>✅</td><td>Não tem</td></tr><tr><th scope="row">Mapa de relações entre você e seus contatos</th><td>✅</td><td>Não tem</td></tr><tr><th scope="row">Métricas do perfil e visitas a perfis</th><td>✅</td><td>Status mostra quem viu; não mostra visitas ao perfil</td></tr><tr><th scope="row">Filtro no próprio aparelho que barra pornografia, golpes e arquivos perigosos</th><td>✅</td><td>Tem alertas de golpe, sem esse bloqueio de conteúdo</td></tr><tr><th scope="row">Contatos ajudam a repassar mensagens criptografadas</th><td>✅</td><td>Entrega pelos servidores da empresa</td></tr><tr><th scope="row">Criar conta sem número de telefone</th><td>✅</td><td>Exige telefone, mesmo com nome de usuário</td></tr></tbody>
+        </table></div>
+        <p class="note">Os dois criptografam as conversas. O WhatsApp também tem recursos que não estão nesta tabela, que mostra só diferenças a favor do DevSoft, e funciona em iPhone e navegador. Comparação feita em dezembro de 2026; recursos podem mudar.</p>
+      </div>
+    </section>
 
     <section id="seguranca">
       <div class="rv">
@@ -215,7 +242,7 @@
           </div>
           <div class="card">
             <h3>Conexão direta entre aparelhos: vantagens e limites</h3>
-            <p style="color:var(--mu);font-size:.93rem;margin-top:8px">Quando dois aparelhos se conectam diretamente, não existe um servidor central guardando o histórico de todos os usuários. Isso reduz o risco de vazamento em massa e a dependência de uma empresa para manter as conversas disponíveis.</p>
+            <p style="color:var(--mu);font-size:.93rem;margin-top:8px">Quando dois aparelhos se conectam diretamente, não existe um servidor central guardando o histórico de todos os usuários. Se o contato estiver offline, a mensagem espera criptografada por até 48 horas para ser entregue. Isso reduz o risco de vazamento em massa e a dependência de uma empresa para manter as conversas disponíveis.</p>
             <p style="color:var(--mu);font-size:.93rem;margin-top:8px">Em contrapartida, a conexão direta costuma exigir que os dois lados estejam online ao mesmo tempo, e o histórico fica nos próprios aparelhos. Fazer cópia de segurança e manter o sistema atualizado passa a ser responsabilidade de quem usa.</p>
           </div>
           <div class="card">
@@ -241,7 +268,7 @@
 
     <section id="duvidas">
       <h2>Dúvidas comuns</h2>
-      <details><summary>Alguém consegue ler minhas mensagens no meio do caminho?</summary><p>As mensagens são criptografadas e seguem direto entre os aparelhos. Quem não é parte da conversa não tem como ler o conteúdo.</p></details>
+      <details><summary>Alguém consegue ler minhas mensagens no meio do caminho?</summary><p>As mensagens são criptografadas e seguem direto entre os aparelhos ou, se o contato estiver offline, esperam criptografadas por até 48 horas. Quem não é parte da conversa não tem como ler o conteúdo.</p></details>
       <details><summary>Preciso criar conta?</summary><p>A ideia do projeto é não exigir cadastro com e-mail e pedir o mínimo possível de dados pessoais.</p></details>
       <details><summary>Palavrões me banem?</summary><p>Não. Palavrões são substituídos por asteriscos e a mensagem segue. O banimento fica para conteúdos graves, como ameaças, golpes e material sexual.</p></details>
       <details><summary>O app é gratuito?</summary><p>Sim. O site pode exibir anúncios do Google AdSense para ajudar a manter o projeto. Veja os detalhes na <a href="privacidade.html">Política de Privacidade</a>.</p></details>
@@ -279,7 +306,7 @@
         <p class="sub">A DevSoft AI é uma empresa de desenvolvimento de software e engenharia de inteligência artificial. Projetamos aplicativos nativos com três princípios de arquitetura: privacidade desde a concepção, processamento no próprio aparelho sempre que possível e o mínimo necessário de dados pessoais.</p>
         <p class="sub" style="margin-top:12px">O DevSoft Social Direct, com versões para Android 10 ou superior e Windows 11, aplica essa engenharia na prática:</p>
         <ul class="sub" style="margin-top:8px;padding-left:20px">
-          <li><strong>Comunicação:</strong> conexão direta entre aparelhos, com criptografia antes do envio e sem histórico de mensagens em servidores.</li>
+          <li><strong>Comunicação:</strong> conexão direta entre aparelhos, com criptografia antes do envio, sem histórico de conversas em servidores e com espera de até 48 horas para quem está offline.</li>
           <li><strong>IA no dispositivo:</strong> um modelo de visão computacional detecta imagens e vídeos pornográficos localmente.</li>
           <li><strong>Defesa em camadas:</strong> verificação de links, incluindo consulta a DNS de segurança, inspeção de arquivos e sinais de golpe acumulados ao longo da conversa.</li>
           <li><strong>Transparência:</strong> as regras de banimento, bloqueio e alerta estão documentadas nesta página.</li>
@@ -315,7 +342,7 @@
     </section>
 
     <div class="cta rv">
-      <h2>Pronto para conversar sem intermediários?</h2>
+      <h2>Pronto para conversar com mais privacidade?</h2>
       <a class="btn" href="#sobre">Falar com a DevSoft</a>
     </div>
   </main>
