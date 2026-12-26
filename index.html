@@ -356,6 +356,21 @@
       <h2>Sua turma, seu papo, sua privacidade.</h2>
       <a class="btn" href="#sobre">Falar com a DevSoft</a>
     </div>
+    <section id="painel" hidden>
+      <div class="sec-head">
+        <h2>Usuários ativos</h2>
+        <p class="sub">Acesso restrito à DevSoft.</p>
+      </div>
+      <form id="painel-form" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+        <input id="painel-chave" type="password" placeholder="Chave do painel" autocomplete="current-password" required style="font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:inherit">
+        <button class="btn" type="submit">Atualizar</button>
+      </form>
+      <p id="painel-msg" style="text-align:center" role="status"></p>
+      <p style="text-align:center"><strong id="painel-total" style="display:block;font-size:4rem">–</strong>ativos nos últimos 7 dias <span id="painel-periodo"></span></p>
+      <div class="tbl"><table><thead><tr><th>Semana</th><th>Ativos</th></tr></thead><tbody id="painel-semanas"></tbody></table></div>
+      <div class="tbl"><table><thead><tr><th>Dia</th><th>Ativos</th></tr></thead><tbody id="painel-dias"></tbody></table></div>
+      <div class="tbl"><table><thead><tr><th>ID (hash)</th><th>Dias ativos</th></tr></thead><tbody id="painel-ids"></tbody></table></div>
+    </section>
   </main>
 </div>
 <footer>
@@ -445,6 +460,32 @@
       else mostrar("✖ Não corresponde: "+f.name+" não é o arquivo oficial desta versão. Não abra. SHA-256 obtido: "+h,"#d23b3b");
     }).catch(function(){mostrar("Não foi possível ler o arquivo. Tente novamente.")}).then(function(){bt.disabled=false});
   });
+})();
+</script>
+<script>
+(function(){
+  var API="https://devsoft-ativos.brunonunesdasilva134.workers.dev/stats";
+  function $(i){return document.getElementById(i)}
+  function br(d){return d.split("-").reverse().slice(0,2).join("/")}
+  function linhas(id,dados){$(id).replaceChildren.apply($(id),dados.map(function(c){var r=document.createElement("tr");c.forEach(function(v){var d=document.createElement("td");d.textContent=v;r.appendChild(d)});return r}))}
+  function abrir(){var on=location.hash==="#painel";$("painel").hidden=!on;if(on)$("painel").scrollIntoView()}
+  $("painel-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    $("painel-msg").textContent="Carregando…";
+    fetch(API,{headers:{Authorization:"Bearer "+$("painel-chave").value.trim()},cache:"no-store"}).then(function(r){
+      if(!r.ok)throw new Error(r.status===401?"Chave incorreta.":"Erro "+r.status+".");
+      return r.json();
+    }).then(function(j){
+      $("painel-total").textContent=j.ativos;
+      $("painel-periodo").textContent="("+br(j.de)+" a "+br(j.ate)+")";
+      linhas("painel-semanas",j.semanas.map(function(x){return[br(x.de)+" a "+br(x.ate),x.n]}));
+      linhas("painel-dias",j.dias.map(function(x){return[br(x.dia),x.n]}));
+      linhas("painel-ids",j.usuarios.map(function(x){return[x.id.slice(0,12),x.dias+" de 7"]}));
+      $("painel-msg").textContent="";
+    }).catch(function(e){$("painel-msg").textContent=e.message});
+  });
+  addEventListener("hashchange",abrir);
+  abrir();
 })();
 </script>
 </body>
